@@ -1,0 +1,26 @@
+:root {
+  --bg: #10151e;
+  --panel: #1b2330;
+  --text: #f2f5fa;
+  --muted: #b1bed0;
+  --line: #364456;
+  --accent: #93baff;
+  --action: #235acb;
+  --action-hover: #1949ad;
+  --green: #8bd8b1;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --sans:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root:is([data-mode="light"], [data-theme="light"]) {
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --text: #182334;
+  --muted: #526177;
+  --line: #d5dde7;
+  --accent: #235acb;
+  --green: #176541;
+  color-scheme: light;
+}

@@ -1,0 +1,19 @@
+/* Dashboard layout uses the same theme tokens as the rest of the workspace. */
+html body { background: var(--bg); }
+body .bg-white, body .fixed.bottom-0 { background-color: var(--panel); }
+body .bg-ledger-50 { background-color: var(--bg); }
+body :is(.border-ledger-100, .border-ledger-200, .border-ledger-900) { border-color: var(--line); }
+body :is(.text-ledger-900, .text-ledger-950) { color: var(--text); }
+body :is(.text-ledger-600, .text-ledger-700) { color: var(--muted); }
+body #dash-revenue, body #dash-outstanding, body #dash-net, body #dash-tax {
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+body #dash-net { color: var(--green); }
+body a.bg-sage-400 { color: var(--text); background: var(--bg); border-color: var(--accent); }
+body .hover\:bg-ledger-100:hover, body #recent-invoices-list > div:hover {
+  background-color: var(--bg-surface-hover);
+}
