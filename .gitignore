@@ -5,7 +5,7 @@ final/js/build/
 final/css/build/
 ce1/js/build/
 ce1/css/build/
-data/
+/data/
 .DS_Store
 .env
 .env.*
