@@ -1,0 +1,213 @@
+1. HEALTH CHECK
+METHOD: GET
+URL: http://localhost:3001/api/health
+CONTENT: None
+
+2. DEMO LOGIN
+METHOD: POST
+URL: http://localhost:3001/api/auth/demo
+CONTENT: None
+
+3. CURRENT USER
+METHOD: GET
+URL: http://localhost:3001/api/auth/me
+CONTENT: None
+
+4. GET WORKSPACE
+METHOD: GET
+URL: http://localhost:3001/api/workspace
+CONTENT: None
+
+5. REPLACE CLIENTS
+METHOD: PUT
+URL: http://localhost:3001/api/clients
+CONTENT:
+[
+  {
+    "id": "cli_postman_1",
+    "name": "Postman Client",
+    "company": "Example Private Limited",
+    "email": "billing@example.com",
+    "gstin": "",
+    "status": "active"
+  }
+]
+
+6. GET CLIENTS
+METHOD: GET
+URL: http://localhost:3001/api/clients
+CONTENT: None
+
+7. REPLACE WORK
+METHOD: PUT
+URL: http://localhost:3001/api/work
+CONTENT:
+[
+  {
+    "id": "wrk_postman_1",
+    "clientId": "cli_postman_1",
+    "clientName": "Postman Client",
+    "project": "API Integration",
+    "date": "2026-10-28",
+    "hours": 2,
+    "rate": 2500,
+    "amount": 5000,
+    "status": "unbilled"
+  }
+]
+
+8. GET WORK
+METHOD: GET
+URL: http://localhost:3001/api/work
+CONTENT: None
+
+9. REPLACE INVOICES
+METHOD: PUT
+URL: http://localhost:3001/api/invoices
+CONTENT:
+[
+  {
+    "id": "inv_postman_1",
+    "number": "INV-POSTMAN-001",
+    "clientId": "cli_postman_1",
+    "items": [
+      {
+        "description": "API Integration",
+        "quantity": 1,
+        "rate": 5000,
+        "amount": 5000
+      }
+    ],
+    "subtotal": 5000,
+    "gstAmount": 900,
+    "total": 5900,
+    "status": "sent"
+  }
+]
+
+10. GET INVOICES
+METHOD: GET
+URL: http://localhost:3001/api/invoices
+CONTENT: None
+
+11. REPLACE PAYMENTS
+METHOD: PUT
+URL: http://localhost:3001/api/payments
+CONTENT:
+[
+  {
+    "id": "pay_postman_1",
+    "invoiceId": "inv_postman_1",
+    "amount": 5900,
+    "paymentDate": "2026-10-28",
+    "paymentMethod": "Bank Transfer"
+  }
+]
+
+12. GET PAYMENTS
+METHOD: GET
+URL: http://localhost:3001/api/payments
+CONTENT: None
+
+13. REPLACE ACTIVITIES
+METHOD: PUT
+URL: http://localhost:3001/api/activities
+CONTENT:
+[
+  {
+    "id": "act_postman_1",
+    "type": "api_test",
+    "title": "API Tested",
+    "description": "Request sent from Postman",
+    "timestamp": "2026-10-28T00:00:00.000Z"
+  }
+]
+
+14. GET ACTIVITIES
+METHOD: GET
+URL: http://localhost:3001/api/activities
+CONTENT: None
+
+15. REPLACE SETTINGS
+METHOD: PUT
+URL: http://localhost:3001/api/settings
+CONTENT:
+{
+  "name": "Rahul Sharma",
+  "businessName": "Postman Test Studio",
+  "country": "India",
+  "currency": "INR",
+  "invoicePrefix": "INV-"
+}
+
+16. GET SETTINGS
+METHOD: GET
+URL: http://localhost:3001/api/settings
+CONTENT: None
+
+17. REPLACE TAX SETTINGS
+METHOD: PUT
+URL: http://localhost:3001/api/taxSettings
+CONTENT:
+{
+  "financialYear": "2025-26",
+  "defaultRegime": "new",
+  "cessRate": 0.04,
+  "standardDeductionNew": 75000,
+  "standardDeductionOld": 50000,
+  "newRegimeSlabs": [],
+  "oldRegimeSlabs": []
+}
+
+18. GET TAX SETTINGS
+METHOD: GET
+URL: http://localhost:3001/api/taxSettings
+CONTENT: None
+
+19. REPLACE WORKSPACE
+METHOD: PUT
+URL: http://localhost:3001/api/workspace
+CONTENT:
+{
+  "clients": [
+    {
+      "id": "cli_import_1",
+      "name": "Imported Client",
+      "email": "imported@example.com",
+      "status": "active"
+    }
+  ],
+  "work": [],
+  "invoices": [],
+  "payments": [],
+  "activities": []
+}
+
+20. CLEAR WORKSPACE
+METHOD: DELETE
+URL: http://localhost:3001/api/workspace
+CONTENT: None
+
+21. LOGOUT
+METHOD: POST
+URL: http://localhost:3001/api/auth/logout
+CONTENT: None
+
+22. SIGN UP
+METHOD: POST
+URL: http://localhost:3001/api/auth/signup
+CONTENT:
+{
+  "name": "Postman Test User",
+  "email": "postman-test-001@example.com",
+  "password": "ApiTest123!"
+}
+
+23. LOGIN WITH EMAIL AND PASSWORD
+METHOD: POST
+URL: http://localhost:3001/api/auth/login
+CONTENT:
+{
+  "email": "rahul@freelancedger.in",
+  "password": "Password123!"
+}

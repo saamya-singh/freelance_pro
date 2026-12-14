@@ -1,6 +1,6 @@
 # FreelanceLedger HTTP API
 
-Base URL: `http://localhost:3000/api`. Requests and responses use JSON. The browser uses a same-origin `ledger_session` HttpOnly, SameSite=Lax cookie. For non-browser clients, save the `Set-Cookie` header from login/signup and send it on subsequent requests. No bearer token is needed. Sessions are stored in MongoDB and remain valid across server restarts for 30 days or until logout. Serve the UI and API from the same origin.
+Base URL: `http://localhost:3001/api`. Requests and responses use JSON. The browser uses a same-origin `ledger_session` HttpOnly, SameSite=Lax cookie. For non-browser clients, save the `Set-Cookie` header from login/signup and send it on subsequent requests. No bearer token is needed. Sessions are stored in MongoDB and remain valid across server restarts for 30 days or until logout. Serve the UI and API from the same origin.
 
 Errors return `{ "error": "message" }` with HTTP 400 (invalid input), 401 (no/invalid session or login), 404 (unknown endpoint), 409 (duplicate email), 413 (body over 2 MB) or 500. All workspace endpoints require a session. `GET /health` is public.
 
@@ -47,13 +47,13 @@ The server isolates resources by authenticated user. MongoDB uses three collecti
 ```bash
 curl -c cookies.txt -H 'Content-Type: application/json' \
   -d '{"email":"rahul@freelancedger.in","password":"Password123!"}' \
-  http://localhost:3000/api/auth/login
+  http://localhost:3001/api/auth/login
 
-curl -b cookies.txt http://localhost:3000/api/clients
+curl -b cookies.txt http://localhost:3001/api/clients
 
 curl -b cookies.txt -H 'Content-Type: application/json' -X PUT \
   -d '[{"id":"cli_1","name":"Example Ltd","email":"billing@example.com"}]' \
-  http://localhost:3000/api/clients
+  http://localhost:3001/api/clients
 ```
 
 `GET /health` returns `{ "status": "ok" }` for health checks.
