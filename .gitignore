@@ -1,4 +1,10 @@
 node_modules/
+js/build/
+css/build/
+final/js/build/
+final/css/build/
+ce1/js/build/
+ce1/css/build/
 data/
 .DS_Store
 .env
