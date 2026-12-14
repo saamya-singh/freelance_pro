@@ -7,7 +7,7 @@ const { MongoClient } = require('mongodb');
 const swaggerUi = require('swagger-ui-express');
 require('dotenv').config();
 
-const root = __dirname;
+const root = path.join(__dirname, '..', 'final');
 const openapi = require('./openapi.json');
 const demo = vm.runInNewContext(fs.readFileSync(path.join(root, 'js/data/demo-data.js'), 'utf8') + '\nDEMO_DATA');
 const taxDefaults = vm.runInNewContext(fs.readFileSync(path.join(root, 'js/data/tax-slabs.js'), 'utf8') + '\nDEFAULT_TAX_CONFIG');
