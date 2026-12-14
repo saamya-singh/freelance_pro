@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 test('tax calculations work with JSON-persisted open-ended slabs', () => {
-  const root = path.join(__dirname, '..');
+  const root = path.join(__dirname, '..', '..', 'final');
   const config = vm.runInNewContext(fs.readFileSync(path.join(root, 'js/data/tax-slabs.js'), 'utf8') + '\nDEFAULT_TAX_CONFIG');
   const saved = JSON.parse(JSON.stringify(config)); // Infinity becomes null on disk.
   const context = {
