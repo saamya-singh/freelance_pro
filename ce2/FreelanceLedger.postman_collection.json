@@ -1,11 +1,11 @@
 {
   "info": {
     "name": "FreelanceLedger API",
-    "description": "End-to-end API requests for the MongoDB-backed FreelanceLedger server. Run the collection in order against a local server. Signup generates a unique test account and Postman automatically retains the session cookie.",
+    "description": "End-to-end API requests for the MongoDB-backed FreelanceLedger server. Run the collection in order against a local server. Signup generates a test email when testEmail is empty, respects a manually supplied value, and Postman automatically retains the session cookie.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "baseUrl", "value": "http://localhost:3001/api" },
     { "key": "testEmail", "value": "" },
     { "key": "testPassword", "value": "ApiTest123!" }
   ],
@@ -27,7 +27,8 @@
           "name": "Sign Up Test Account",
           "event": [
             { "listen": "prerequest", "script": { "exec": [
-              "pm.collectionVariables.set('testEmail', `api-test-${Date.now()}@example.com`);"
+              "const email = pm.variables.get('testEmail');",
+              "pm.collectionVariables.set('testEmail', email || `api-test-${Date.now()}@example.com`);"
             ] } },
             { "listen": "test", "script": { "exec": [
               "pm.test('Account created', () => pm.response.to.have.status(200));",
